@@ -36,7 +36,7 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Yue3335/math-modeling-prompts"
+Repository = "https://github.com/Yue3335/math-modeling-copilot"
 
 [project.scripts]
 paperkit = "paperkit.cli:main"

@@ -1,9 +1,118 @@
-# 数学建模助手
+# Math Modeling Copilot · 数学建模协作助手与论文工具插件
 
-**下次拿到题目，上传题目和允许共享的附件，复制下方整段发给 AI。** 无需填表，也不用按顺序发送十条指令。已有代码、结果或论文草稿时，把它们一起发过去。
+> **这不仅是一套数学建模 AI 协作提示词，更是一个开箱即用的单环境科研与论文工具插件（`paperkit` CLI + AI 插件）。**
+>
+> 从审题、只读数据审计、基线建模、统计检验与 LaTeX 三线表，到科研高清绘图、多图自动拼接、论文润色、独立盲审与复现留档，一套仓库同时交付**规范化协作提示词**与**真实可运行的论文工具链**。
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Toolkit](https://img.shields.io/badge/CLI%20%2B%20AI%20Plugin-paperkit-0ea5e9)
+![Libs](https://img.shields.io/badge/Integrated%20Libs-11%20Core%20Packages-16a34a)
+![License](https://img.shields.io/badge/License-MIT-slate)
+
+[视频与动图演示](#demo) · [图表样式预览](#gallery) · [插件安装与命令](#toolkit) · [一键开场提示词](#quick) · [分阶段手册 S0–S10](#start) · [交稿检查](#team)
+
+## 这个仓库包含什么？
+
+| 组成部分 | 解决什么问题 | 使用方式 |
+| --- | --- | --- |
+| **1. 单环境论文工具插件** [`paper-toolkit/`](paper-toolkit/README.md) | 集成本地科研绘图、统计检验、LaTeX 三线表、数据体检、无泄漏基线与配图拼接，免去逐个装库调样式的烦恼 | 一条脚本装入单个 `.venv`；支持终端直接运行 `paperkit`，也可加载为 Antigravity / Claude Code / Codex 插件 |
+| **2. AI 协作提示词体系** [`数模助手.txt`](数模助手.txt) & 分阶段手册 | 约束 AI 按研究流程推进：先审题与查数据、再跑基线与验反例、逐问写正文并独立盲审，杜绝编造数字与答辩式套话 | 新题直接复制开场提示词或上传 `数模助手.txt`，按需选用 S0–S10 与追问模块 |
+
+---
+
+<a id="demo"></a>
+## 视频教程与全流程演示
+
+### 10 秒快速预览（真实 `paperkit` 命令输出）
+
+![paperkit 单环境全流程演示](docs/assets/paperkit_demo.gif)
+
+### 完整视频教程（安装 → 审计 → 统计三线表 → 科研出图 → 协作写论文）
+
+> **视频教程入口位**：录制或上传完整视频后，将下方链接替换为你的 Bilibili / YouTube / 视频直链即可直接跳转观看。
+
+| 章节 | 演示内容 | 视频链接 |
+| --- | --- | --- |
+| **Part 1 · 1 分钟装好单环境插件** | 运行 `install.ps1` / `install.sh` 创建独立 `.venv` 并用 `paperkit env` 完成 11 库自检 | `待更新（填写 B站 / YouTube 链接）` |
+| **Part 2 · 拿到赛题先做只读数据审计** | 用 `paperkit audit` 核查 Excel/CSV 维度、主键、缺失与异常值，配合 S2 确认口径 | `待更新（填写 B站 / YouTube 链接）` |
+| **Part 3 · 统计检验、回归与 LaTeX 三线表** | 用 `paperkit stats` 跑描述统计、相关性、组间检验、OLS+VIF 与基线交叉验证，一键导出 `.tex` | `待更新（填写 B站 / YouTube 链接）` |
+| **Part 4 · 科研论文出图与多图拼接** | 用 `paperkit plot`（SciencePlots / Nature 风格）+ `paperkit img grid` 输出 300/600 DPI 组合图 | `待更新（填写 B站 / YouTube 链接）` |
+| **Part 5 · 结合 AI 插件写正文与盲审** | 在 Antigravity / Claude Code 中加载 `paper-toolkit` 并配合 `数模助手.txt` 完整跑通一道题 | `待更新（填写 B站 / YouTube 链接）` |
+
+---
+
+<a id="gallery"></a>
+## 生成图表样式预览
+
+以下所有图表均使用本仓库内置的模拟数据集 [`demo_benchmark.csv`](docs/assets/demo_benchmark.csv) 通过 `paperkit` **单条命令真实生成**（复现脚本见 [`generate_showcase.py`](paper-toolkit/examples/generate_showcase.py)），默认自动配置中文字体与 `no-latex` 安全模式，不依赖本地 TeX 环境即可输出 300/600 DPI 论文级图像。
+
+### 一键多图自动裁边与 `(a)(b)(c)(d)` 组合图（`paperkit img grid`）
+
+![paperkit 2x2 论文组合图示例](docs/assets/fig_grid_combined.png)
+
+### 单图样式与对应命令速查
+
+| SciencePlots 科研折线趋势图（`--style science`） | Nature 风格分组误差棒柱状图（`--style nature`） |
+| :---: | :---: |
+| ![SciencePlots 折线对比图](docs/assets/fig_line_science.png) | ![Nature 柱状对比图](docs/assets/fig_bar_nature.png) |
+| `paperkit plot line data.csv --x 年份 --y 综合评分 --hue 方案 --style science --markers --out fig_line.png` | `paperkit plot bar data.csv --x 方案 --y 预测误差RMSE --style nature --errorbar sd --out fig_bar.png` |
+
+| 分组散点图 + 线性回归置信带（`--reg`） | 科研下三角相关性热图（`--mask-upper --annot`） |
+| :---: | :---: |
+| ![散点与线性回归拟合图](docs/assets/fig_scatter_reg.png) | ![Pearson 相关性热图](docs/assets/fig_corr_heatmap.png) |
+| `paperkit plot scatter data.csv --x "负荷峰值(MW)" --y 碳排强度 --hue 方案 --reg --out fig_scatter.png` | `paperkit plot corr data.csv --method pearson --annot --mask-upper --out fig_corr.png` |
+
+> 同步追加 `--interactive-out fig.html` 即可用 **Plotly** 额外输出可缩放、可悬停查看精确数值的交互式网页图表，方便探索数据与核对离群点。
+
+---
+
+<a id="toolkit"></a>
+## 插件安装与快速上手（单环境运行）
+
+### 1. 一键安装到独立 Python 虚拟环境
+
+无需手动逐个安装依赖，也不会污染系统全局 Python：
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/Yue3335/math-modeling-copilot.git
+cd math-modeling-copilot\paper-toolkit
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mirror tsinghua
+```
+
+```bash
+# macOS / Linux
+git clone https://github.com/Yue3335/math-modeling-copilot.git
+cd math-modeling-copilot/paper-toolkit
+bash ./install.sh --mirror tsinghua
+```
+
+已集成 **11 个通用数模与论文核心库**：`NumPy`、`Pandas`、`Matplotlib`、`Seaborn`、`SciPy`、`Statsmodels`、`Openpyxl`、`Pillow`、`Plotly`、`SciencePlots`、`Scikit-learn`。
+
+### 2. 写论文常用 5 组命令
+
+```bash
+paperkit env --out results/env.md                              # 环境自检与版本留档（S5/S10）
+paperkit audit data.xlsx --key id --out results/audit.md       # 只读数据字典与主键核查（S2）
+paperkit stats ols data.csv --target y --features x1,x2 --latex-out ols.tex  # OLS+VIF 与 LaTeX 三线表（S6/S7）
+paperkit stats baseline data.csv --target y --cv 5 --seed 42   # 无数据泄漏交叉验证基线（S3/S5/S6）
+paperkit img grid fig1.png fig2.png --cols 2 --trim --labels auto --out fig_all.png  # 裁白边并拼 (a)(b) 组图（S8）
+```
+
+### 3. 作为 AI 助手插件加载
+
+`paper-toolkit/` 内置标准 [`plugin.json`](paper-toolkit/plugin.json) 与 [`SKILL.md`](paper-toolkit/skills/paper-toolkit/SKILL.md)：
+- **Antigravity**：将 `paper-toolkit` 目录复制或软链接到 `~/.gemini/config/plugins/paper-toolkit`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\paper-toolkit`）。
+- **Claude Code / Codex**：将 `paper-toolkit/skills/paper-toolkit` 放入对应的 skills 目录。
+
+完整参数与更多示例见 [`paper-toolkit/README.md`](paper-toolkit/README.md)。
+
+---
 
 <a id="quick"></a>
 ## 一键复制开场提示词
+
+**拿到题目后，上传题目和允许共享的附件，复制下方整段发给 AI。** 无需填表，也不用按顺序发送十条指令。已有代码、结果或论文草稿时，把它们一起发过去。
 
 ```text
 请做我的数学建模研究助手。根据这次的题目、附件和已有成果判断进度，
@@ -56,19 +165,6 @@
 换新对话时，附上交接说明和相关文件。正式比赛先核对当届的 AI 使用与材料共享规定。
 
 [审题](#s1) · [查数据](#s2) · [写正文](#s7) · [学术改写](#voice) · [盲审](#s9) · [复现](#s10) · [论文工具插件](#toolkit)
-
----
-
-<a id="toolkit"></a>
-## 配套论文命令行插件（paper-toolkit）
-
-写论文或跑数据时，如果想在**单个 Python 命令环境**里直接完成数据体检、统计检验、LaTeX 三线表、科研高清绘图和配图拼接，可使用仓库内置的 [paper-toolkit](paper-toolkit/README.md) 插件（同时内置 `plugin.json` 与 `SKILL.md`，支持终端手动运行或由 AI 助手直接调用）。
-
-- **集成库**：Python + NumPy、Pandas、Matplotlib、Seaborn、SciPy、Statsmodels、Openpyxl、Pillow、Plotly、SciencePlots、Scikit-learn。
-- **一键安装到独立虚拟环境**：
-  - Windows：`powershell -ExecutionPolicy Bypass -File .\paper-toolkit\install.ps1`（国内可加 `-Mirror tsinghua`）
-  - macOS / Linux：`bash ./paper-toolkit/install.sh`（国内可加 `--mirror tsinghua`）
-- **常用子命令**：`paperkit env`（环境复现清单）、`paperkit audit`（S2 数据审计）、`paperkit stats`（描述统计/相关性/组间检验/OLS+VIF/基线交叉验证与三线表）、`paperkit plot`（SciencePlots 高清图与 Plotly 交互图）、`paperkit img`（DPI 检查、裁白边与 `(a)(b)(c)` 组合拼图）。详细示例见 [paper-toolkit/README.md](paper-toolkit/README.md)。
 
 ---
 

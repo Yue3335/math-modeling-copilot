@@ -169,11 +169,15 @@ def run_plot_bar(args: Any) -> int:
     errorbar = None if args.errorbar == "none" else args.errorbar
     x_col, y_col = (args.y, args.x) if args.horizontal else (args.x, args.y)
 
+    bar_hue = args.hue if args.hue else (x_col if (args.palette and not args.horizontal) else (y_col if (args.palette and args.horizontal) else None))
+    bar_legend = bool(args.hue)
+
     sns.barplot(
         data=df,
         x=x_col,
         y=y_col,
-        hue=args.hue,
+        hue=bar_hue,
+        legend=bar_legend,
         errorbar=errorbar,
         palette=args.palette or None,
         ax=ax,

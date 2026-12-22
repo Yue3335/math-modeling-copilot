@@ -3,7 +3,7 @@
   "displayName": "数学建模与论文工具插件",
   "version": "0.1.0",
   "description": "面向数学建模与学术论文写作的单环境 Python 工具包与 AI 插件，集成数据审计、统计检验与三线表、科研高清绘图、交互可视化、基线建模与论文图片批处理。",
-  "repository": "https://github.com/Yue3335/math-modeling-prompts",
+  "repository": "https://github.com/Yue3335/math-modeling-copilot",
   "suggestedPrompts": [
     "用 paperkit 审计当前数据附件，输出数据字典、缺失情况和主键检查报告",
     "用 paperkit 对数据做描述统计、相关性检验和 OLS 回归，生成论文三线表",

@@ -188,7 +188,11 @@ def run_img_grid(args: Any) -> int:
             im = im.resize((target_w, new_h), Image.Resampling.LANCZOS)
         resized.append(im)
 
-    cell_h = max(im.height for im in resized)
+    # 按行计算高度，避免高图所在行拉大其他行的上下留白
+    row_heights: list[int] = []
+    for r in range(rows):
+        row_imgs = resized[r * cols : (r + 1) * cols]
+        row_heights.append(max(im.height for im in row_imgs))
 
     # 解析子图标签
     labels: list[str] = []
@@ -200,23 +204,30 @@ def run_img_grid(args: Any) -> int:
         custom = [x.strip() for x in args.labels.split(",")]
         labels = [custom[i] if i < len(custom) else "" for i in range(len(resized))]
 
-    font_size = max(18, round(target_w * 0.042))
+    font_size = max(18, round(target_w * 0.040))
     font = _load_label_font(font_size)
     label_band = (font_size + 14) if any(labels) and args.label_pos == "bottom-center" else 0
 
     pad = args.pad
     gap = args.gap
     canvas_w = pad * 2 + cols * target_w + (cols - 1) * gap
-    canvas_h = pad * 2 + rows * (cell_h + label_band) + (rows - 1) * gap
+    canvas_h = pad * 2 + sum(h + label_band for h in row_heights) + (rows - 1) * gap
 
     canvas = Image.new("RGB", (canvas_w, canvas_h), args.bg)
     draw = ImageDraw.Draw(canvas)
 
+    row_y_offsets: list[int] = []
+    cur_y = pad
+    for r in range(rows):
+        row_y_offsets.append(cur_y)
+        cur_y += row_heights[r] + label_band + gap
+
     for idx, im in enumerate(resized):
         r = idx // cols
         c = idx % cols
+        cell_h = row_heights[r]
         x0 = pad + c * (target_w + gap)
-        y0 = pad + r * (cell_h + label_band + gap)
+        y0 = row_y_offsets[r]
         # 垂直居中放置
         y_img = y0 + (cell_h - im.height) // 2
         canvas.paste(im, (x0, y_img))
