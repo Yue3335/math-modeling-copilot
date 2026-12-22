@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperkit"
+version = "0.1.0"
+description = "单环境可运行的数学建模与学术论文数据处理、统计检验、科研绘图与图片整理命令行工具包"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Yue3335" }
+]
+keywords = ["math-modeling", "academic-paper", "data-analysis", "plotting", "statistics"]
+dependencies = [
+  # 必备核心库
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "matplotlib>=3.8",
+  "seaborn>=0.13",
+  # 推荐统计、表格与图像库
+  "scipy>=1.11",
+  "statsmodels>=0.14",
+  "openpyxl>=3.1",
+  "Pillow>=10.0",
+  # 进阶可视化、科研样式与机器学习库
+  "plotly>=5.18",
+  "SciencePlots>=2.1",
+  "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Yue3335/math-modeling-prompts"
+
+[project.scripts]
+paperkit = "paperkit.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -55,7 +55,20 @@
 
 换新对话时，附上交接说明和相关文件。正式比赛先核对当届的 AI 使用与材料共享规定。
 
-[审题](#s1) · [查数据](#s2) · [写正文](#s7) · [学术改写](#voice) · [盲审](#s9) · [复现](#s10)
+[审题](#s1) · [查数据](#s2) · [写正文](#s7) · [学术改写](#voice) · [盲审](#s9) · [复现](#s10) · [论文工具插件](#toolkit)
+
+---
+
+<a id="toolkit"></a>
+## 配套论文命令行插件（paper-toolkit）
+
+写论文或跑数据时，如果想在**单个 Python 命令环境**里直接完成数据体检、统计检验、LaTeX 三线表、科研高清绘图和配图拼接，可使用仓库内置的 [paper-toolkit](paper-toolkit/README.md) 插件（同时内置 `plugin.json` 与 `SKILL.md`，支持终端手动运行或由 AI 助手直接调用）。
+
+- **集成库**：Python + NumPy、Pandas、Matplotlib、Seaborn、SciPy、Statsmodels、Openpyxl、Pillow、Plotly、SciencePlots、Scikit-learn。
+- **一键安装到独立虚拟环境**：
+  - Windows：`powershell -ExecutionPolicy Bypass -File .\paper-toolkit\install.ps1`（国内可加 `-Mirror tsinghua`）
+  - macOS / Linux：`bash ./paper-toolkit/install.sh`（国内可加 `--mirror tsinghua`）
+- **常用子命令**：`paperkit env`（环境复现清单）、`paperkit audit`（S2 数据审计）、`paperkit stats`（描述统计/相关性/组间检验/OLS+VIF/基线交叉验证与三线表）、`paperkit plot`（SciencePlots 高清图与 Plotly 交互图）、`paperkit img`（DPI 检查、裁白边与 `(a)(b)(c)` 组合拼图）。详细示例见 [paper-toolkit/README.md](paper-toolkit/README.md)。
 
 ---
 
